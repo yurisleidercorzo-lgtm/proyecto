@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carro Controlado por Ojos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest/dist/mobilenet.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Carro Controlado por Ojos 👁️</h1>
+            <p>Mantén los ojos abiertos para acelerar, ciérralos para frenar</p>
+        </header>
+
+        <div class="game-area">
+            <div class="road" id="road">
+                <div class="car" id="car">
+                    <div class="car-body">🚗</div>
+                </div>
+                <div class="obstacles-container" id="obstacles-container"></div>
+                <div class="road-lines"></div>
+                <div class="road-lines road-lines-2"></div>
+                <div class="road-lines road-lines-3"></div>
+                <div class="ground"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="camera-container">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+            
+            <div class="status">
+                <div class="status-item">
+                    <span class="label">Estado:</span>
+                    <span id="eye-status" class="status-value">Detectando...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Velocidad:</span>
+                    <span id="speed" class="status-value">0 km/h</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Distancia:</span>
+                    <span id="distance" class="status-value">0 m</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Puntuación:</span>
+                    <span id="score" class="status-value">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Obstáculos:</span>
+                    <span id="obstacles-count" class="status-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Instrucciones:</h3>
+            <ul>
+                <li>Permite el acceso a la cámara cuando se solicite</li>
+                <li>Mantén los ojos ABIERTOS para saltar sobre obstáculos</li>
+                <li>Cierra los ojos para quedarte quieto</li>
+                <li>El carro se mueve hacia la derecha automáticamente</li>
+                <li>Evita chocar con los obstáculos saltando sobre ellos</li>
+                <li>Presiona 'R' para reiniciar si chocas</li>
+            </ul>
+        </div>
+        
+        <div class="game-over" id="game-over" style="display: none;">
+            <div class="game-over-content">
+                <h2>💥 ¡Chocaste! 💥</h2>
+                <p>Puntuación final: <span id="final-score">0</span></p>
+                <p>Distancia recorrida: <span id="final-distance">0</span> m</p>
+                <button onclick="resetGame()" class="restart-btn">🔄 Reiniciar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
